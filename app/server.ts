@@ -6,7 +6,7 @@ import { setupSocketHandlers } from "./lib/socket-handlers";
 
 const dev = process.env.NODE_ENV !== "production";
 const port = parseInt(process.env.PORT ? process.env.PORT : "3000");
-const hostname = process.env.HOSTNAME || "localhost";
+const hostname = process.env.HOST || process.env.HOSTNAME || (dev ? "localhost" : "0.0.0.0");
 // when using middleware `hostname` and `port` must be provided below
 const app = next({ dev, hostname, port });
 const handler = app.getRequestHandler();
